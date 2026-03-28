@@ -12,6 +12,13 @@ Compatibilitate:
 - OpenCart `3.0.5.x`
 - OpenCart `4.1.x`
 
+## Download last version
+
+- OpenCart 4:
+  [bookurierfulfillment.ocmod.zip](https://github.com/CostinLemnaru/bookurier-opencart-fulfillment/releases/download/v0.1.0/bookurierfulfillment.ocmod.zip)
+- OpenCart 3:
+  [bookurier-opencart-fulfillment-oc3-v0.1.0.ocmod.zip](https://github.com/CostinLemnaru/bookurier-opencart-fulfillment/releases/download/v0.1.0/bookurier-opencart-fulfillment-oc3-v0.1.0.ocmod.zip)
+
 ## Functionalitati
 
 - Trimite comenzi catre Romania-Fulfillment.
