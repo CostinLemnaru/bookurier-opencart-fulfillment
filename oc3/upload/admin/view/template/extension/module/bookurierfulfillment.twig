@@ -1,0 +1,156 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right">
+        <button type="submit" form="form-bookurierfulfillment" class="btn btn-primary"><i class="fa fa-save"></i> {{ button_save }}</button>
+        <a href="{{ cancel }}" class="btn btn-default"><i class="fa fa-reply"></i></a>
+      </div>
+      <h1>{{ heading_title }}</h1>
+      <ul class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+      <div class="alert alert-danger"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}</div>
+    {% endif %}
+    {% if success %}
+      <div class="alert alert-success"><i class="fa fa-check-circle"></i> {{ success }}</div>
+    {% endif %}
+    <div class="panel panel-default">
+      <div class="panel-body">
+        <form action="{{ action }}" method="post" id="form-bookurierfulfillment" class="form-horizontal">
+          <fieldset>
+            <legend>{{ text_status }}</legend>
+            <div class="form-group">
+              <label class="col-sm-2 control-label" for="input-status">{{ entry_status }}</label>
+              <div class="col-sm-10">
+                <input type="checkbox" name="module_bookurierfulfillment_status" value="1" id="input-status" {% if module_bookurierfulfillment_status %}checked="checked"{% endif %}/>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>{{ text_api }}</legend>
+            <div class="form-group">
+              <label class="col-sm-2 control-label" for="input-api-user">{{ entry_api_user }}</label>
+              <div class="col-sm-10">
+                <input type="text" name="module_bookurierfulfillment_api_user" value="{{ module_bookurierfulfillment_api_user }}" id="input-api-user" class="form-control"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label" for="input-api-password">{{ entry_api_password }}</label>
+              <div class="col-sm-10">
+                <input type="password" name="module_bookurierfulfillment_api_password" value="" id="input-api-password" class="form-control"/>
+                <p class="help-block">{{ text_help_password }}</p>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>{{ text_order_sync }}</legend>
+            <div class="form-group">
+              <label class="col-sm-2 control-label" for="input-auto-sync">{{ entry_auto_sync_orders }}</label>
+              <div class="col-sm-10">
+                <input type="checkbox" name="module_bookurierfulfillment_auto_sync_orders" value="1" id="input-auto-sync" {% if module_bookurierfulfillment_auto_sync_orders %}checked="checked"{% endif %}/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label" for="input-trigger-statuses">{{ entry_sync_trigger_status_ids }}</label>
+              <div class="col-sm-10">
+                <select name="module_bookurierfulfillment_sync_trigger_status_ids[]" id="input-trigger-statuses" class="form-control" multiple="multiple" size="6" style="min-height:120px;">
+                  {% for order_status in order_statuses %}
+                    <option value="{{ order_status.order_status_id }}" {% if order_status.order_status_id in module_bookurierfulfillment_sync_trigger_status_ids %}selected="selected"{% endif %}>{{ order_status.name }}</option>
+                  {% endfor %}
+                </select>
+                <p class="help-block">{{ text_help_send_statuses }}</p>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label" for="input-order-sync-interval">{{ entry_order_sync_interval }}</label>
+              <div class="col-sm-10">
+                <input type="text" name="module_bookurierfulfillment_order_sync_interval" value="{{ module_bookurierfulfillment_order_sync_interval }}" id="input-order-sync-interval" class="form-control"/>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>{{ text_stock_status_sync }}</legend>
+            <div class="form-group">
+              <label class="col-sm-2 control-label" for="input-update-stock">{{ entry_update_stock }}</label>
+              <div class="col-sm-10">
+                <input type="checkbox" name="module_bookurierfulfillment_update_stock" value="1" id="input-update-stock" {% if module_bookurierfulfillment_update_stock %}checked="checked"{% endif %}/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label" for="input-inventory-sync-interval">{{ entry_inventory_sync_interval }}</label>
+              <div class="col-sm-10">
+                <input type="text" name="module_bookurierfulfillment_inventory_sync_interval" value="{{ module_bookurierfulfillment_inventory_sync_interval }}" id="input-inventory-sync-interval" class="form-control"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="col-sm-2 control-label" for="input-status-sync-interval">{{ entry_status_sync_interval }}</label>
+              <div class="col-sm-10">
+                <input type="text" name="module_bookurierfulfillment_status_sync_interval" value="{{ module_bookurierfulfillment_status_sync_interval }}" id="input-status-sync-interval" class="form-control"/>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>{{ text_status_mapping }}</legend>
+            {% set mapping_fields = [
+              {'key':'module_bookurierfulfillment_status_map_preparing','label':entry_status_map_preparing},
+              {'key':'module_bookurierfulfillment_status_map_in_delivery','label':entry_status_map_in_delivery},
+              {'key':'module_bookurierfulfillment_status_map_delivery_issue','label':entry_status_map_delivery_issue},
+              {'key':'module_bookurierfulfillment_status_map_delivered','label':entry_status_map_delivered},
+              {'key':'module_bookurierfulfillment_status_map_canceled','label':entry_status_map_canceled},
+              {'key':'module_bookurierfulfillment_status_map_returned','label':entry_status_map_returned}
+            ] %}
+            {% for field in mapping_fields %}
+              <div class="form-group">
+                <label class="col-sm-2 control-label" for="input-{{ field.key }}">{{ field.label }}</label>
+                <div class="col-sm-10">
+                  <select name="{{ field.key }}" id="input-{{ field.key }}" class="form-control">
+                    <option value="0">{{ text_empty_option }}</option>
+                    {% for order_status in order_statuses %}
+                      <option value="{{ order_status.order_status_id }}" {% if attribute(_context, field.key)|default('0') == order_status.order_status_id %}selected="selected"{% endif %}>{{ order_status.name }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+              </div>
+            {% endfor %}
+          </fieldset>
+        </form>
+        <fieldset>
+          <legend>{{ text_manual_actions }}</legend>
+          <p><a href="{{ action_order_sync }}" class="btn btn-default">{{ button_run_order_sync }}</a></p>
+          <p><a href="{{ action_inventory_sync }}" class="btn btn-default">{{ button_run_inventory_sync }}</a></p>
+          <p><a href="{{ action_status_sync }}" class="btn btn-default">{{ button_run_status_sync }}</a></p>
+          <p><strong>{{ text_last_order_sync }}:</strong> {{ last_order_sync_label }}</p>
+          <p><strong>{{ text_last_inventory_sync }}:</strong> {{ last_inventory_sync_label }}</p>
+          <p><strong>{{ text_last_status_sync }}:</strong> {{ last_status_sync_label }}</p>
+        </fieldset>
+        <fieldset>
+          <legend>{{ text_cron_urls }}</legend>
+          <div class="form-group">
+            <label class="col-sm-2 control-label">{{ text_cron_all }}</label>
+            <div class="col-sm-10"><input type="text" readonly="readonly" class="form-control" value="{{ cron_urls.all }}"/></div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label">{{ text_cron_orders }}</label>
+            <div class="col-sm-10"><input type="text" readonly="readonly" class="form-control" value="{{ cron_urls.orders }}"/></div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label">{{ text_cron_inventory }}</label>
+            <div class="col-sm-10"><input type="text" readonly="readonly" class="form-control" value="{{ cron_urls.inventory }}"/></div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label">{{ text_cron_statuses }}</label>
+            <div class="col-sm-10"><input type="text" readonly="readonly" class="form-control" value="{{ cron_urls.statuses }}"/></div>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+</div>
+{{ footer }}

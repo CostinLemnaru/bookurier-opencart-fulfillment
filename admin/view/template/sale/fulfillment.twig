@@ -1,0 +1,58 @@
+{% if error %}
+  <div class="alert alert-danger">{{ error }}</div>
+{% else %}
+  <div id="bookurier-fulfillment-panel">
+    <div class="mb-3">
+      <button type="button" id="button-bookurier-fulfillment-sync" class="btn btn-primary">{{ text_sync_action }}</button>
+      <div class="form-text mt-2">{{ action_hint }}</div>
+    </div>
+    <table class="table table-sm table-bordered">
+      <tr><th>{{ text_sync_status }}</th><td>{{ sync_status }}</td></tr>
+      <tr><th>{{ text_fulfillment_order_num }}</th><td>{{ fulfillment_order_num ?: '-' }}</td></tr>
+      <tr><th>{{ text_order_status }}</th><td>{{ order_status ?: '-' }}</td></tr>
+      <tr><th>{{ text_courier_status }}</th><td>{{ courier_status ?: '-' }}</td></tr>
+      <tr><th>{{ text_awb_code }}</th><td>{{ awb_code ?: '-' }}</td></tr>
+      <tr><th>{{ text_last_error }}</th><td>{{ last_error ?: '-' }}</td></tr>
+    </table>
+  </div>
+  <script>
+  (function() {
+    var button = document.getElementById('button-bookurier-fulfillment-sync');
+    if (!button) {
+      return;
+    }
+
+    button.addEventListener('click', function() {
+      var original = button.textContent;
+      button.disabled = true;
+      button.textContent = '{{ text_sync_loading }}';
+
+      fetch('{{ sync_url }}', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {'X-Requested-With': 'XMLHttpRequest'}
+      })
+        .then(function(response) { return response.json(); })
+        .then(function(json) {
+          if (json.error) {
+            throw new Error(json.error);
+          }
+
+          return fetch('{{ panel_url }}', {credentials: 'same-origin'});
+        })
+        .then(function(response) { return response.text(); })
+        .then(function(html) {
+          var wrapper = document.getElementById('bookurier-fulfillment-panel');
+          if (wrapper) {
+            wrapper.parentNode.innerHTML = html;
+          }
+        })
+        .catch(function(error) {
+          alert(error && error.message ? error.message : 'Sync failed.');
+          button.disabled = false;
+          button.textContent = original;
+        });
+    });
+  })();
+  </script>
+{% endif %}
